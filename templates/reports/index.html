@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3 no-print"><h4>Reports</h4><button class="btn btn-teal" onclick="window.print()">Print / Save as PDF</button></div>
+<form class="mb-3 d-flex gap-2 no-print"><input type="date" name="date" value="{{ day }}" class="form-control" style="max-width:200px"><button class="btn btn-outline-secondary">Show</button></form>
+<h6>Daily Appointments - {{ day }}</h6>
+<table class="table table-sm bg-white"><tr><th>Time</th><th>Patient</th><th>Doctor</th><th>Reason</th><th>Status</th></tr>
+{% for a in daily %}<tr><td>{{ a.appointment_time }}</td><td>{{ a.patient }}</td><td>{{ a.doctor }}</td><td>{{ a.reason }}</td><td>{{ a.status }}</td></tr>{% else %}<tr><td colspan="5" class="text-muted">None</td></tr>{% endfor %}</table>
+<h6>Doctor-wise Appointments (Completed / Pending)</h6>
+<table class="table table-sm bg-white"><tr><th>Doctor</th><th>Total</th><th>Completed</th><th>Pending</th></tr>
+{% for d in by_doc %}<tr><td>{{ d.full_name }}</td><td>{{ d.total }}</td><td>{{ d.done }}</td><td>{{ d.pending }}</td></tr>{% endfor %}</table>
+<h6>Patient Registrations (last 7 days with data)</h6>
+<table class="table table-sm bg-white"><tr><th>Date</th><th>Registered</th></tr>{% for r in reg %}<tr><td>{{ r.day }}</td><td>{{ r.c }}</td></tr>{% endfor %}</table>
+<h6>Billing Summary</h6>
+<table class="table table-sm bg-white"><tr><th>Status</th><th>Bills</th><th>Total</th><th>Collected</th></tr>
+{% for b in bills %}<tr><td>{{ b.payment_status }}</td><td>{{ b.c }}</td><td>₹{{ b.total }}</td><td>₹{{ b.paid }}</td></tr>{% else %}<tr><td colspan="4" class="text-muted">No bills</td></tr>{% endfor %}</table>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Doctor{% endblock %}
+{% block content %}
+<h4 class="mb-3">{{ 'Update Doctor' if did else 'Add Doctor' }}</h4>
+<form method="post" class="card card-body" style="max-width:520px">
+  <div class="mb-3"><label class="form-label">Full name</label><input name="full_name" class="form-control" value="{{ d.full_name or '' }}" required></div>
+  <div class="mb-3"><label class="form-label">Specialization</label><input name="specialization" class="form-control" value="{{ d.specialization or '' }}" required></div>
+  <div class="mb-3"><label class="form-label">Phone</label><input name="phone" pattern="[0-9]{10}" class="form-control" value="{{ d.phone or '' }}"></div>
+  <div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="is_available" id="av" {{ 'checked' if d.is_available }}><label for="av" class="form-check-label">Available for appointments</label></div>
+  <div><button class="btn btn-teal">Save</button> <a class="btn btn-light" href="{{ url_for('doctors.index') }}">Cancel</a></div>
+</form>
+{% endblock %}

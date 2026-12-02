@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}New Visit{% endblock %}
+{% block content %}
+<h4>Consultation Record</h4><p class="text-muted">{{ patient.full_name }} ({{ patient.patient_code }}), {{ patient.age }} yrs, {{ patient.gender }}</p>
+<form method="post" class="card card-body" style="max-width:760px">
+  {% for k in ['patient_id','appointment_id','queue_id'] %}{% if ctx[k] %}<input type="hidden" name="{{ k }}" value="{{ ctx[k] }}">{% endif %}{% endfor %}
+  {% if not ctx.doctor_id %}<div class="mb-3"><label class="form-label">Doctor</label><select name="doctor_id" class="form-select" required>
+    <option value="">Select</option>{% for d in doctors %}<option value="{{ d.doctor_id }}">{{ d.full_name }}</option>{% endfor %}</select></div>{% endif %}
+  <div class="mb-3"><label class="form-label">Consultation notes</label><textarea name="notes" class="form-control" rows="3" required></textarea></div>
+  <div class="mb-3"><label class="form-label">Observations</label><textarea name="observations" class="form-control" rows="2"></textarea></div>
+  <h6>Prescription (entered by the doctor; leave empty if none)</h6>
+  <div id="rx">
+    <div class="row g-2 mb-2"><div class="col-md-4"><input name="medicine" class="form-control" placeholder="Medicine"></div>
+    <div class="col-md-3"><input name="dosage" class="form-control" placeholder="Dosage"></div>
+    <div class="col-md-3"><input name="frequency" class="form-control" placeholder="Frequency"></div>
+    <div class="col-md-2"><input name="duration" class="form-control" placeholder="Duration"></div></div>
+  </div>
+  <div class="mb-3"><button type="button" class="btn btn-sm btn-outline-secondary" onclick="addRow('rx')">+ Add medicine</button></div>
+  <div><button class="btn btn-teal">Save visit</button></div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/rows.js') }}"></script>{% endblock %}

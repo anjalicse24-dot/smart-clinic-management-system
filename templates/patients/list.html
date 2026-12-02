@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Patients{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h4>Patients</h4>
+{% if session.role != 'Doctor' %}<a class="btn btn-teal" href="{{ url_for('patients.new') }}">+ Register Patient</a>{% endif %}</div>
+<form class="d-flex gap-2 mb-3"><input name="q" value="{{ q }}" class="form-control" placeholder="Search by patient ID, name or phone">
+<button class="btn btn-outline-secondary">Search</button></form>
+<table class="table table-hover bg-white"><thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Phone</th><th></th></tr></thead>
+<tbody>{% for p in rows %}<tr><td>{{ p.patient_code }}</td><td>{{ p.full_name }}</td><td>{{ p.age }}</td><td>{{ p.gender }}</td><td>{{ p.phone }}</td>
+<td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('patients.profile', pid=p.patient_id) }}">View</a></td></tr>
+{% else %}<tr><td colspan="6" class="text-muted">No patients found.</td></tr>{% endfor %}</tbody></table>
+{% endblock %}

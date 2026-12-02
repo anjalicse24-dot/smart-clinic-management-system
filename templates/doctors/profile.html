@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}Doctor Profile{% endblock %}
+{% block content %}
+<div class="card card-body mb-3 d-flex flex-row justify-content-between"><div><h4 class="mb-0">{{ d.full_name }}</h4>
+<div class="text-muted">{{ d.specialization }} &middot; {{ d.phone }} &middot; {{ 'Available' if d.is_available else 'Not available' }}</div></div>
+{% if session.role == 'Administrator' %}<a class="btn btn-outline-primary btn-sm align-self-start" href="{{ url_for('doctors.form', did=d.doctor_id) }}">Edit</a>{% endif %}</div>
+<h6>Weekly Schedule</h6>
+<table class="table table-sm bg-white"><tr><th>Day</th><th>From</th><th>To</th><th></th></tr>
+{% for s in sched %}<tr><td>{{ s.day_of_week }}</td><td>{{ s.start_time }}</td><td>{{ s.end_time }}</td><td>
+{% if session.role == 'Administrator' %}<form method="post" action="{{ url_for('doctors.delete_schedule', sid=s.schedule_id) }}"><button class="btn btn-sm btn-outline-danger" onclick="return confirm('Remove this slot?')">Remove</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="4" class="text-muted">No schedule set.</td></tr>{% endfor %}</table>
+{% if session.role == 'Administrator' %}<form method="post" action="{{ url_for('doctors.add_schedule', did=d.doctor_id) }}" class="row g-2 mb-4">
+<div class="col-md-3"><select name="day" class="form-select">{% for x in days %}<option>{{ x }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><input type="time" name="start" class="form-control" required></div><div class="col-md-3"><input type="time" name="end" class="form-control" required></div>
+<div class="col-md-3"><button class="btn btn-teal w-100">Add slot</button></div></form>{% endif %}
+<h6>Upcoming Appointments</h6>
+<table class="table table-sm bg-white"><tr><th>Date</th><th>Time</th><th>Patient</th><th>Status</th></tr>
+{% for a in appts %}<tr><td>{{ a.appointment_date }}</td><td>{{ a.appointment_time }}</td><td>{{ a.patient }}</td><td>{{ a.status }}</td></tr>
+{% else %}<tr><td colspan="4" class="text-muted">None</td></tr>{% endfor %}</table>
+{% endblock %}

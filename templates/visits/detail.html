@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Visit{% endblock %}
+{% block content %}
+<div class="card card-body mb-3"><h5>Visit #{{ v.visit_id }} - {{ v.visit_date }}</h5>
+<div class="text-muted mb-2">{{ v.patient }} ({{ v.patient_code }}), {{ v.age }} yrs &middot; Doctor: {{ v.doctor }}</div>
+<p><strong>Notes:</strong> {{ v.notes }}</p><p class="mb-0"><strong>Observations:</strong> {{ v.observations or '-' }}</p></div>
+<h6>Prescription</h6>
+{% if rx %}<table class="table table-sm bg-white"><tr><th>Medicine</th><th>Dosage</th><th>Frequency</th><th>Duration</th></tr>
+{% for i in items %}<tr><td>{{ i.medicine_name }}</td><td>{{ i.dosage }}</td><td>{{ i.frequency }}</td><td>{{ i.duration }}</td></tr>{% endfor %}</table>
+<a class="btn btn-outline-primary btn-sm" href="{{ url_for('prescriptions.print_rx', rid=rx.prescription_id) }}">Print prescription</a>
+{% else %}<p class="text-muted">No prescription for this visit.</p>{% endif %}
+{% if bill %}<a class="btn btn-outline-success btn-sm" href="{{ url_for('billing.receipt', bid=bill.bill_id) }}">View bill</a>
+{% elif session.role == 'Administrator' %}<a class="btn btn-teal btn-sm" href="{{ url_for('billing.new', visit_id=v.visit_id) }}">Generate bill</a>{% endif %}
+{% endblock %}

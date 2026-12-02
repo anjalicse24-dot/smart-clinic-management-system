@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Visit Records{% endblock %}
+{% block content %}
+<h4 class="mb-3">Patient Visit Records</h4>
+<form class="d-flex gap-2 mb-3"><input name="q" value="{{ q }}" class="form-control" placeholder="Search patient name, ID or notes"><button class="btn btn-outline-secondary">Search</button></form>
+<table class="table bg-white"><tr><th>Date</th><th>Patient</th><th>Doctor</th><th>Notes</th><th></th></tr>
+{% for v in rows %}<tr><td>{{ v.visit_date }}</td><td>{{ v.patient }} <small class="text-muted">{{ v.patient_code }}</small></td><td>{{ v.doctor }}</td><td>{{ v.notes|truncate(60) }}</td>
+<td><a href="{{ url_for('visits.detail', vid=v.visit_id) }}">Open</a></td></tr>{% else %}<tr><td colspan="5" class="text-muted">No records.</td></tr>{% endfor %}</table>
+{% endblock %}

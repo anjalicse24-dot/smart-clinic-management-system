@@ -1,0 +1,9 @@
+body { background:#f8fafc; font-family: "Segoe UI", Arial, sans-serif; }
+.sidebar { width:230px; min-height:100vh; background:#0f4c75; }
+.sidebar a { display:block; color:#e0f2fe; padding:8px 10px; border-radius:6px; text-decoration:none; }
+.sidebar a:hover { background:#14b8a6; color:#fff; }
+.btn-teal { background:#0f766e; color:#fff; }
+.btn-teal:hover { background:#115e59; color:#fff; }
+.stat-card { border-left:4px solid #14b8a6; }
+@media print { .no-print, .alert, form.no-print { display:none !important; } main { padding:0 !important; } }
+.print-sheet { background:#fff; max-width:760px; margin:auto; padding:24px; border:1px solid #dee2e6; }

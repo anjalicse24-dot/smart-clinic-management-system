@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Billing{% endblock %}
+{% block content %}
+<h4 class="mb-3">Billing</h4>
+<div class="card card-body mb-3"><h6>Visits waiting for a bill</h6>
+{% for v in unbilled %}<div class="d-flex justify-content-between border-bottom py-1"><span>Visit #{{ v.visit_id }} - {{ v.patient }} ({{ v.visit_date }})</span>
+<a class="btn btn-sm btn-teal" href="{{ url_for('billing.new', visit_id=v.visit_id) }}">Create bill</a></div>{% else %}<span class="text-muted">None.</span>{% endfor %}</div>
+<form class="d-flex gap-2 mb-3"><input name="q" value="{{ q }}" class="form-control" placeholder="Search patient name or ID"><button class="btn btn-outline-secondary">Search</button></form>
+<table class="table bg-white"><tr><th>Bill</th><th>Patient</th><th>Total</th><th>Paid</th><th>Status</th><th></th></tr>
+{% for b in bills %}<tr><td>#{{ b.bill_id }}</td><td>{{ b.patient }} <small class="text-muted">{{ b.patient_code }}</small></td><td>₹{{ b.total_amount }}</td><td>₹{{ b.amount_paid }}</td><td>{{ b.payment_status }}</td>
+<td><a href="{{ url_for('billing.receipt', bid=b.bill_id) }}">Receipt</a></td></tr>{% else %}<tr><td colspan="6" class="text-muted">No bills.</td></tr>{% endfor %}</table>
+{% endblock %}

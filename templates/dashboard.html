@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h4 class="mb-4">Dashboard</h4>
+<div class="row g-3 mb-4">
+  {% for label, val in [("Total Patients", stats.patients), ("Today's Appointments", stats.today),
+     ("Pending Appointments", stats.pending), ("Completed Consultations", stats.completed),
+     ("In Queue Now", stats.queue)] %}
+  <div class="col-6 col-lg-4"><div class="card stat-card"><div class="card-body">
+    <div class="text-muted small">{{ label }}</div><div class="fs-3 fw-semibold">{{ val }}</div>
+  </div></div></div>
+  {% endfor %}
+  <div class="col-6 col-lg-4"><div class="card stat-card"><div class="card-body">
+    <div class="text-muted small">Billing (Collected / Billed)</div>
+    <div class="fs-5 fw-semibold">₹{{ stats.collected }} / ₹{{ stats.billed }}</div>
+  </div></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-5"><div class="card"><div class="card-body">
+    <h6>Appointments by Status</h6><canvas id="statusChart" height="200"></canvas>
+  </div></div></div>
+  <div class="col-lg-7"><div class="card"><div class="card-body">
+    <h6>Recent Appointments</h6>
+    <div class="table-responsive"><table class="table table-sm">
+      <thead><tr><th>Date</th><th>Time</th><th>Patient</th><th>Doctor</th><th>Status</th></tr></thead>
+      <tbody>{% for a in recent %}
+        <tr><td>{{ a.appointment_date }}</td><td>{{ a.appointment_time }}</td>
+        <td>{{ a.patient }}</td><td>{{ a.doctor }}</td><td>{{ a.status }}</td></tr>
+      {% else %}<tr><td colspan="5" class="text-muted">No appointments yet.</td></tr>{% endfor %}
+      </tbody></table></div>
+  </div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+  new Chart(document.getElementById('statusChart'), {
+    type: 'bar',
+    data: { labels: {{ chart|map(attribute='status')|list|tojson }},
+            datasets: [{ label: 'Appointments', data: {{ chart|map(attribute='c')|list|tojson }},
+                         backgroundColor: '#14b8a6' }] },
+    options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+  });
+</script>
+{% endblock %}

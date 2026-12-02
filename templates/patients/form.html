@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h4 class="mb-3">{{ title }}</h4>
+<form method="post" class="card card-body" style="max-width:560px">
+  <div class="mb-3"><label class="form-label">Full name</label><input name="full_name" class="form-control" value="{{ p.full_name or '' }}" required></div>
+  <div class="row"><div class="col mb-3"><label class="form-label">Age</label><input name="age" type="number" min="0" max="120" class="form-control" value="{{ p.age or '' }}" required></div>
+  <div class="col mb-3"><label class="form-label">Gender</label><select name="gender" class="form-select" required>
+    {% for g in ['Male','Female','Other'] %}<option {{ 'selected' if p.gender == g }}>{{ g }}</option>{% endfor %}</select></div></div>
+  <div class="mb-3"><label class="form-label">Phone (10 digits)</label><input name="phone" pattern="[0-9]{10}" class="form-control" value="{{ p.phone or '' }}" required></div>
+  <div class="mb-3"><label class="form-label">Address</label><input name="address" class="form-control" value="{{ p.address or '' }}"></div>
+  <div><button class="btn btn-teal">Save</button> <a class="btn btn-light" href="{{ url_for('patients.index') }}">Cancel</a></div>
+</form>
+{% endblock %}

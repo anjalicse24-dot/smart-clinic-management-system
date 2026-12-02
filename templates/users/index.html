@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Users{% endblock %}
+{% block content %}
+<h4 class="mb-3">User Management</h4>
+<form method="post" class="card card-body mb-3"><div class="row g-2">
+<div class="col-md-3"><input name="full_name" class="form-control" placeholder="Full name" required></div>
+<div class="col-md-2"><input name="username" class="form-control" placeholder="Username" required></div>
+<div class="col-md-2"><input name="password" type="password" minlength="6" class="form-control" placeholder="Password" required></div>
+<div class="col-md-2"><select name="role_id" class="form-select">{% for r in roles %}<option value="{{ r.role_id }}">{{ r.role_name }}</option>{% endfor %}</select></div>
+<div class="col-md-2"><select name="doctor_id" class="form-select"><option value="">Link doctor (if Doctor role)</option>{% for d in doctors %}<option value="{{ d.doctor_id }}">{{ d.full_name }}</option>{% endfor %}</select></div>
+<div class="col-md-1"><button class="btn btn-teal w-100">Add</button></div></div></form>
+<table class="table bg-white"><tr><th>Name</th><th>Username</th><th>Role</th><th>Active</th><th></th></tr>
+{% for u in users %}<tr><td>{{ u.full_name }}</td><td>{{ u.username }}</td><td>{{ u.role_name }}</td><td>{{ 'Yes' if u.is_active else 'No' }}</td>
+<td><form method="post" action="{{ url_for('users.toggle', uid=u.user_id) }}"><button class="btn btn-sm btn-outline-secondary">{{ 'Deactivate' if u.is_active else 'Activate' }}</button></form></td></tr>{% endfor %}</table>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Doctors{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h4>Doctors</h4>
+{% if session.role == 'Administrator' %}<a class="btn btn-teal" href="{{ url_for('doctors.form') }}">+ Add Doctor</a>{% endif %}</div>
+<table class="table bg-white"><tr><th>Name</th><th>Specialization</th><th>Phone</th><th>Availability</th><th></th></tr>
+{% for d in rows %}<tr><td>{{ d.full_name }}</td><td>{{ d.specialization }}</td><td>{{ d.phone }}</td>
+<td>{{ 'Available' if d.is_available else 'Not available' }}</td><td><a href="{{ url_for('doctors.profile', did=d.doctor_id) }}">Profile &amp; Schedule</a></td></tr>{% endfor %}</table>
+{% endblock %}

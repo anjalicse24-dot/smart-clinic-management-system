@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Queue{% endblock %}
+{% block content %}
+<h4 class="mb-3">Today's Queue</h4>
+<div class="alert alert-info">Now serving: {% for s in serving %}<strong>Token {{ s.token_number }}</strong> ({{ s.patient }} &rarr; {{ s.doctor }}) {% else %}<em>nobody yet</em>{% endfor %}</div>
+{% if session.role != 'Doctor' %}<div class="row g-3 mb-3">
+<div class="col-md-5"><form method="post" action="{{ url_for('queue.add') }}" class="card card-body"><label class="form-label">Token for today's appointment</label>
+<select name="appointment_id" class="form-select mb-2" required><option value="">Select appointment</option>
+{% for a in appts %}<option value="{{ a.appointment_id }}">{{ a.appointment_time }} - {{ a.patient }}</option>{% endfor %}</select><button class="btn btn-teal">Generate token</button></form></div>
+<div class="col-md-7"><form method="post" action="{{ url_for('queue.add') }}" class="card card-body"><label class="form-label">Walk-in patient</label>
+<div class="row g-2"><div class="col"><select name="patient_id" class="form-select" required><option value="">Patient</option>
+{% for p in patients %}<option value="{{ p.patient_id }}">{{ p.patient_code }} - {{ p.full_name }}</option>{% endfor %}</select></div>
+<div class="col"><select name="doctor_id" class="form-select" required><option value="">Doctor</option>{% for d in doctors %}<option value="{{ d.doctor_id }}">{{ d.full_name }}</option>{% endfor %}</select></div>
+<div class="col-auto"><button class="btn btn-teal">Add</button></div></div></form></div></div>{% endif %}
+<table class="table bg-white"><tr><th>Token</th><th>Patient</th><th>Doctor</th><th>Status</th><th>Actions</th></tr>
+{% for r in rows %}<tr><td><strong>{{ r.token_number }}</strong></td><td>{{ r.patient }} <small class="text-muted">{{ r.patient_code }}</small></td><td>{{ r.doctor }}</td><td>{{ r.status }}</td>
+<td class="text-nowrap"><form method="post" action="{{ url_for('queue.status', qid=r.queue_id) }}" class="d-inline">
+{% if r.status in ('Waiting','Skipped') %}<button name="status" value="In Consultation" class="btn btn-sm btn-outline-primary">Call in</button>{% endif %}
+{% if r.status == 'Waiting' %}<button name="status" value="Skipped" class="btn btn-sm btn-outline-warning">Skip</button>{% endif %}
+{% if r.status == 'Skipped' %}<button name="status" value="Waiting" class="btn btn-sm btn-outline-secondary">Re-queue</button>{% endif %}
+{% if r.status == 'In Consultation' %}<button name="status" value="Completed" class="btn btn-sm btn-outline-success">Mark completed</button>{% endif %}</form>
+{% if r.status == 'In Consultation' and session.role != 'Receptionist' %}<a class="btn btn-sm btn-teal" href="{{ url_for('visits.new', queue_id=r.queue_id) }}">Consult</a>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="text-muted">No tokens issued today.</td></tr>{% endfor %}</table>
+{% endblock %}

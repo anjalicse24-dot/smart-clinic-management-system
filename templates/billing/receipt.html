@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Receipt{% endblock %}
+{% block content %}
+<button class="btn btn-teal mb-3 no-print" onclick="window.print()">Print / Save as PDF</button>
+<div class="print-sheet"><h4 class="text-center mb-0">Ashwini Clinic</h4><p class="text-center text-muted">1st Cross, Mahadevapura, Bengaluru</p><hr>
+<div class="d-flex justify-content-between"><div><strong>{{ b.patient }}</strong> ({{ b.patient_code }})<br>{{ b.phone }}</div><div class="text-end">Bill #{{ b.bill_id }}<br>{{ b.created_at.date() }}</div></div>
+<table class="table table-sm mt-3"><tr><th>Description</th><th class="text-end">Amount</th></tr>
+{% for i in items %}<tr><td>{{ i.description }}</td><td class="text-end">₹{{ i.amount }}</td></tr>{% endfor %}
+<tr><th>Total</th><th class="text-end">₹{{ b.total_amount }}</th></tr><tr><td>Paid</td><td class="text-end">₹{{ b.amount_paid }}</td></tr>
+<tr><td>Balance</td><td class="text-end">₹{{ b.total_amount - b.amount_paid }}</td></tr></table>
+<p><strong>Status: {{ b.payment_status }}</strong></p></div>
+{% if b.payment_status != 'Paid' %}<form method="post" action="{{ url_for('billing.pay', bid=b.bill_id) }}" class="d-flex gap-2 mt-3 no-print" style="max-width:360px">
+<input name="amount" type="number" step="0.01" min="0.01" class="form-control" placeholder="Record payment (₹)" required><button class="btn btn-outline-success">Add</button></form>{% endif %}
+{% endblock %}

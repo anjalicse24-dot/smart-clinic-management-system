@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Prescriptions{% endblock %}
+{% block content %}
+<h4 class="mb-3">Prescriptions</h4>
+<form class="d-flex gap-2 mb-3"><input name="q" value="{{ q }}" class="form-control" placeholder="Search patient name or ID"><button class="btn btn-outline-secondary">Search</button></form>
+<table class="table bg-white"><tr><th>#</th><th>Date</th><th>Patient</th><th>Doctor</th><th>Medicines</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.prescription_id }}</td><td>{{ r.created_at.date() }}</td><td>{{ r.patient }} <small class="text-muted">{{ r.patient_code }}</small></td><td>{{ r.doctor }}</td><td>{{ r.medicines }}</td>
+<td><a href="{{ url_for('prescriptions.print_rx', rid=r.prescription_id) }}">Print</a></td></tr>{% else %}<tr><td colspan="6" class="text-muted">None found.</td></tr>{% endfor %}</table>
+{% endblock %}
